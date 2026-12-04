@@ -11,7 +11,7 @@ export interface UseGetQueryRangeV5Args {
 	requestPayload: Querybuildertypesv5QueryRangeRequestDTO;
 	queryKey: unknown[];
 	enabled: boolean;
-	/** Retain prior data across a key change (list paging) so the table + pager stay mounted. */
+	/** Retain prior data across a key change (paging, auto-refresh time window) so the UI updates in place. */
 	keepPreviousData?: boolean;
 	/** Unused-entry TTL; callers drop to 0 under auto-refresh to bound cache growth (V1 parity). */
 	cacheTime?: number;

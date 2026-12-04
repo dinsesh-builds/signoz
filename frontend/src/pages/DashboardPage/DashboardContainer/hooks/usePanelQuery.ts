@@ -256,8 +256,9 @@ export function usePanelQuery({
 		requestPayload,
 		queryKey,
 		enabled: enabled && runnable && !isWaitingOnVariable,
-		// Hold the current page while the next loads (offset re-keys) so the pager doesn't flash.
-		keepPreviousData: isPaginated,
+		// Keep the previous result visible while a time-window/key change refetches (auto-refresh,
+		// time range change) so panels update in place instead of flashing the loader.
+		keepPreviousData: true,
 		// 0 under auto-refresh so time-keyed entries don't accumulate and OOM the tab (V1 parity).
 		cacheTime: isAutoRefreshDisabled
 			? DASHBOARD_CACHE_TIME
